@@ -1,0 +1,248 @@
+<resources>
+    <!-- Name of the app -->
+    <string name="app_name">Status Saver</string>
+
+    <!-- Names for Tabs of the TabLayout -->
+    <string-array name="tab_items_title">
+        <item name="tab1">Photos</item>
+        <item name="tab2">Videos</item>
+        <item name="tab3">Text Art</item>
+    </string-array>
+
+    <!-- Title for Alert Dialogs -->
+    <string name="dialog_title_permission">Permission Required</string>
+    <string name="dialog_title_permission_rationale">Permission Required</string>
+    <string name="dialog_title_app_not_installed">Not Installed</string>
+    <string name="dialog_title_select_app">Show From</string>
+    <string name="dialog_title_about_app">About</string>
+    <string name="dialog_emoji_text_generator">Emoji Text Generator"</string>
+
+    <!-- Message for Alert Dialogs -->
+    <string name="dialog_message_permission">We require permission to access statuses on this device.</string>
+    <string name="dialog_message_permission_rationale">Kindly allow the storage permission to the app for proper functionality.</string>
+    <string name="dialog_message_app_not_installed">No Whatsapp Apps are installed. You can Install apps from :\n\nWhatsapp (User) : https://bit.ly/3QM1f79\nWhatsapp (Business) : https://bit.ly/3KORzET</string>
+    <string name="dialog_message_about_app">An Android app to save Whatsapp Statuses (Photos and Videos) to gallery. Also, this app features a stylish font generator to generate stylish text for Whatsapp, Instagram and Other Social Apps.\n\nMade with ❤️ in India</string>
+    <!-- Text for Alert Dialog Buttons -->
+    <string name="dialog_button_allow">Allow</string>
+    <string name="dialog_button_dismiss">Dismiss</string>
+    <string name="dialog_button_open_settings">Open Settings</string>
+    <string name="dialog_button_generate">Generate</string>
+
+    <!-- Text for Toasts -->
+    <string name="toast_text_app_not_installed">Visit the app again once you\'ve installed Whatsapp (User) or (Business).</string>
+    <string name="toast_text_saf_selection">Kindly click the button for allowing access to the app. Kindly Don\'t change the directory.</string>
+    <string name="toast_text_allow_storage_permission">Kindly go to permissions and allow Storage permission to the app.</string>
+    <string name="toast_text_invalid_saf_folder_selected">Incorrect folder selected for allowing access.</string>
+    <string name="toast_text_text_copied_to_clipboard">Text copied to clipboard successfully.</string>
+
+    <!-- Text for TextViews -->
+    <string name="text_no_photo_status_title">No Photo Status Available.</string>
+    <string name="text_no_video_status_title">No Video Status Available.</string>
+    <string name="text_no_status">Open Whatsapp Statuses, watch them and come back here.</string>
+
+    <!-- Text for SnackBars -->
+    <string name="snackbar_text_error_saving_file">Error saving file.</string>
+    <string name="snackbar_text_file_saved">File saved to gallery.</string>
+    <string name="snackbar_text_correct_errors">Kindly correct the errors first.</string>
+
+    <!-- Content description for Layouts -->
+    <string name="content_description_tab_layout">Tabs for switching between Photo Statues, Video Statuses and Text Art.</string>
+    <string name="content_description_preview_imageview">Preview for the Status image.</string>
+    <string name="content_description_save_button">Saves the currently shown Status.</string>
+    <string name="content_description_refresh_button">Refreshes the Whatsapp Statuses.</string>
+
+    <!-- Text for Menu Items -->
+    <string name="menu_item_ui_mode">Switch Mode</string>
+    <string name="menu_item_select">Select</string>
+    <string name="menu_item_about">About</string>
+    <string name="menu_item_share">Share</string>
+
+    <!-- Text for Radio Buttons -->
+    <string name="radio_button_whatsapp_user">Whatsapp (User)</string>
+    <string name="radio_button_whatsapp_business">Whatsapp (Business)</string>
+    <string name="radio_button_whatsapp_both">Both (User and Business)</string>
+
+    <!-- Configuration for Admob -->
+    <string name="admob_app_id">ca-app-pub-3940256099942544~3347511713</string>
+    <string name="admob_banner_id">ca-app-pub-3940256099942544/6300978111</string>
+    <string name="admob_interstitial_id">ca-app-pub-3940256099942544/1033173712</string>
+
+    <!-- Hint for EditTexts -->
+    <string name="hint_enter_text">Enter your text</string>
+    <string name="hint_enter_emoji">Enter an emoji</string>
+
+    <!-- Error for EditTexts -->
+    <string name="error_empty_emoji">No emoji provided.</string>
+    <string name="error_invalid_emoji_input">Only 1 emoji should be provided.</string>
+    <string name="error_empty_text">Text can\'t be empty.</string>
+
+    <!-- Add fonts here -->
+    <string name="text_art1_small">𝔞,𝔟,𝔠,𝔡,𝔢,𝔣,𝔤,𝔥,𝔦,𝔧,𝔨,𝔩,𝔪,𝔫,𝔬,𝔭,𝔮,𝔯,𝔰,𝔱,𝔲,𝔳,𝔴,𝔵,𝔶,𝔷</string>
+    <string name="text_art1_caps">𝔄,𝔅,ℭ,𝔇,𝔈,𝔉,𝔊,ℌ,ℑ,𝔍,𝔎,𝔏,𝔐,𝔑,𝔒,𝔓,𝔔,ℜ,𝔖,𝔗,𝔘,𝔙,𝔚,𝔛,𝔜,ℨ</string>
+    <string name="text_art1_numbers">0,1,2,3,4,5,6,7,8,9</string>
+
+    <string name="text_art2_small">𝖆,𝖇,𝖈,𝖉,𝖊,𝖋,𝖌,𝖍,𝖎,𝖏,𝖐,𝖑,𝖒,𝖓,𝖔,𝖕,𝖖,𝖗,𝖘,𝖙,𝖚,𝖛,𝖜,𝖝,𝖞,𝖟</string>
+    <string name="text_art2_caps">𝕬,𝕭,𝕮,𝕯,𝕰,𝕱,𝕲,𝕳,𝕴,𝕵, 𝕶,𝕷,𝕸,𝕹,𝕺,𝕻,𝕼,𝕽,𝕾,𝕿,𝖀,𝖁,𝖂,𝖃,𝖄,𝖅</string>
+    <string name="text_art2_numbers">0,1,2,3,4,5,6,7,8,9</string>
+
+    <string name="text_art3_small">ⓐ,ⓑ,匚,๔,𝐄,ⓕ,𝐠,н,𝐈,𝔧,к,𝕝,๓,𝕟,𝐨,𝓅,𝔮,𝓻,𝕤,𝓽,υ,ⓥ,ⓦ,Ｘ,𝓎,Ž</string>
+    <string name="text_art3_caps">ค,Ｂ,Č,ᗪ,Ⓔ,𝓕,𝔤,ℍ,丨,𝐣,𝐤,Ｌ,ᵐ,η,𝐨,ρ,ⓠ,Ř,𝔰,丅,ᑌ,v,ｗ,x,Ｙ,𝓩</string>
+    <string name="text_art3_numbers">Ѳ,１,２,➂,➃,❺,❻,❼,８,９</string>
+
+    <string name="text_art4_small">𝓪,𝓫,𝓬,𝓭,𝓮,𝓯,𝓰,𝓱,𝓲,𝓳,𝓴,𝓵,𝓶,𝓷,𝓸,𝓹,𝓺,𝓻,𝓼,𝓽,𝓾,𝓿,𝔀,𝔁,𝔂,𝔃</string>
+    <string name="text_art4_caps">𝓐,𝓑,𝓒,𝓓,𝓔,𝓕,𝓖,𝓗,𝓘,𝓙,𝓚,𝓛,𝓜,𝓝,𝓞,𝓟,𝓠,𝓡,𝓢,𝓣,𝓤,𝓥,𝓦,𝓧,𝓨,𝓩</string>
+    <string name="text_art4_numbers">0,1,2,3,4,5,6,7,8,9</string>
+
+    <string name="text_art5_small">𝕒,𝕓,𝕔,𝕕,𝕖,𝕗,𝕘,𝕙,𝕚,𝕛,𝕜,𝕝,𝕞,𝕟,𝕠,𝕡,𝕢,𝕣,𝕤,𝕥,𝕦,𝕧,𝕨,𝕩,𝕪,𝕫</string>
+    <string name="text_art5_caps">𝔸,𝔹,ℂ,𝔻,𝔼,𝔽,𝔾,ℍ,𝕀,𝕁,𝕂,𝕃,𝕄,ℕ,𝕆,ℙ,ℚ,ℝ,𝕊,𝕋,𝕌,𝕍,𝕎,𝕏,𝕐,ℤ</string>
+    <string name="text_art5_numbers">𝟘,𝟙,𝟚,𝟛,𝟜,𝟝,𝟞,𝟟,𝟠,𝟡</string>
+
+    <string name="text_art6_small">ａ,ｂ,ｃ,ｄ,ｅ,ｆ,ｇ,ｈ,ｉ,ｊ,ｋ,ｌ,ｍ,ｎ,ｏ,ｐ,ｑ,ｒ,ｓ,ｔ,ｕ,ｖ,ｗ,ｘ,ｙ,ｚ</string>
+    <string name="text_art6_caps">Ａ,Ｂ,Ｃ,Ｄ,Ｅ,Ｆ,Ｇ,Ｈ,Ｉ,Ｊ,Ｋ,Ｌ,Ｍ,Ｎ,Ｏ,Ｐ,Ｑ,Ｒ,Ｓ,Ｔ,Ｕ,Ｖ,Ｗ,Ｘ,Ｙ,Ｚ</string>
+    <string name="text_art6_numbers">０,１,２,３,４,５,６,７,８,９</string>
+
+    <string name="text_art7_small">ɐ,q,ɔ,p,ǝ,ɟ,ɓ,ɥ,ı,ɾ,ʞ,l,ɯ,u,o,d,b,ɹ,s,ʇ,n,ʌ,ʍ,x,ʎ,z</string>
+    <string name="text_art7_caps">∀,ᙠ,Ɔ,ᗡ,Ǝ,Ⅎ,⅁,H,I,ſ,⋊,˥,W,N,O,Ԁ,Ό,ᴚ,S,⊥,∩,Λ,M,X,⅄,Z</string>
+    <string name="text_art7_numbers">0,⇂,ᄅ,Ɛ,ㄣ,ϛ,9,ㄥ,8,6</string>
+
+    <string name="text_art8_small">🅰,🅱,🅲,🅳,🅴,🅵,🅶,🅷,🅸,🅹,🅺,🅻,🅼,🅽,🅾,🅿,🆀,🆁,🆂,🆃,🆄,🆅,🆆,🆇,🆈,🆉</string>
+    <string name="text_art8_caps">🅰,🅱,🅲,🅳,🅴,🅵,🅶,🅷,🅸,🅹,🅺,🅻,🅼,🅽,🅾,🅿,🆀,🆁,🆂,🆃,🆄,🆅,🆆,🆇,🆈,🆉</string>
+    <string name="text_art8_numbers">0️⃣,1️⃣,2️⃣,3️⃣,4️⃣,5️⃣,6️⃣,7️⃣,8️⃣,9️⃣</string>
+
+    <string name="text_art9_small">a̷̢̒̃̌̈̊͛̈́̈́͗͘,̵̝̋̽̿b̸̨͙̦͔̩͍̤̫̙̽͆͊̀̉̽͐̃̽̀,͉̩̣̗̌̍͒̎̑͌͌̚̚͠c̶̝͎̙̹̘͑͂͋̒͊̎͊͋,̸̙͑͛͑̀̐͋̎̓d̸̢̢̝̼̤̦̾,̛͕̗͙͔̘̠̖́̏̅͋̆̿̓̀ȩ̴̛̙̠̩͑̃̀̋̽̚ͅ,̰͙̝̳̖̩̺̭̓̑͒̂̌͝͝f̴̨͎̰̑͐͑͗,̸̛̞̦̑̃̌̈́̑̉̄̄͝g̸̤͗̍͂̈́,̵̡̹́͐͒́̿̈́̆̑͘͠ḩ̸̱͇̮̘̈́̔͝,̴̧̡̫̮̰͓̩͈̝͖̎͆ȋ̶̧̧͍̩͇̼͎͎̐̏͌̀̂̏͘͝ͅ,̸̢̧̬̫̺͙͕͈̈͊̆͆͗͗́̓͑̕ǰ̶̹̖̖͆͋͛̅̀̈,̸̡̳̭̱̭̫̦͉̔́̆̈́́ͅk̵̢̨̗͈̬̮̼͓̯͋,̵̛̲͇̗͉̺̈̏͜l̷̡͔͔͚͉̺̻̹͕̦̇̀͊̓͆̓,̴̡̯̤̠̖̽̽̆̽͛̈͋̉͠m̶̙̜̙̩̞̾̎͜,͚̥̇̈́͋͂̀̋̈͝n̶̛̜̺̦̬͚̼̙̓̓́̏̋ͅ,̸̛̜̂o̸͖͓̗͓̩̰̥̭͑,̴̧͎̮̔p̸̫̭̞̭̜̀̅̒ͅ,̵͉̰́̈́̅̆̐̎̍̑͝q̶̭̀̍,̸̡͈͙͉̹̗̩̄͊̀r̴̘͗̓,̴͖̻͕͎͓̐͂̈̉̿̍̎̕̚̚ş̷̪̳͉͓̝͈̠̾̌̍͘͝ͅ,͚̟̗̼̗̋̾͋̇̎͆ṭ̸̈́̿̅̏̒̽̎̚͝͝,̴̹̍͜ű̶̧̫̝̙̟̤͕̣̹̏,̸̢̦̤̜̱̪̍͆̓̃̆̓̕͠v̵̯̼̟͙̌̈́̐̇,̴̨̛͚̞̩̜̹͎͖̃̄̈̑͜͝w̴͓͎͕̳̜̥̗̱̞̣͒̀͝,̲̥̬̞̖̣̈́̄̀͜x̸̞͛͊̑̐́̿̃̚͝͠,̨̛͖͈͎̣̮̞̳̓̀͜͠͝ŷ̵̢̢̹̏̽̏̈́́͝͝,̴̢͍̟̰̭̣̊̉̔̄̓͋̃z̴͇̻̹͔̗̊̉́̎̓͝͝</string>
+    <string name="text_art9_caps">Ā̸̡̛̬̝̞̦͎̞͕͙̤͐͆̓͝,̯̍͐̈́̕̚B̸̟̙̯̩̮̼̥̂̿̎̓͑͘͠,̸͓̠͕̗̹̇̿̾̒́͜C̶̨͇͚͓͜͝,̴̛͙̟̮̻͇͎̭̝̓̋̂̀̋͌̀̏͝D̵̡͔̲̼̉̐̀̍͊̍͂͝,̴̧̛̹͙̩̘̟͊̅̂͌̏Ẽ̸͓̰̭̹̩͇̰̅͒̒̑̋̾͠͝,̴̪̌̍͠F̸̧̘͎̥̻̳̟̲̏͐͊̌͌̎̎͛,̢̧͚̘̯̼̰̟͇͂͆͜G̴̻̓̽̿́̋̉̄͠,̯͇͓͙̟̋̋̈́Ḧ̵͈̮́̋̒͑͝ͅ,̧̨̜͔̥̺͖̉̌̇I̴̡͔̦̤͒ͅ,̴̮̲͉̣̝̹̓̋̓͛̊̅̎̀̀J̶̢͓̞̠̥͈̣͑̀,̴͉͗̏̐̉̿K̵͓̹̗̯̬̒̓̂̏̎̒̍̽̚͜͝,̸̨̮̞̮̅̋̋̉̋̌̇͠ͅL̶̡̛̯̲̯̖̟̤̹̞,̵̘̫͗̋͐̿̇̔͝͝M̷̧̬̬̆,̸͉̓͋̌̿̏̕N̶̨̙̼̻͕̩͖̤͍̾̏̀,̴̧̜͕̲̞͕͗̔̍͑̍Ǫ̵͇̞̜̜͎̭͌̓̑͗́̌̈́̅̕͠,̨̹͚̥̰̻̺̟͈̿̒͂̽̕͘͜͝͠P̸̝̖͇̺͘,̴̧̨͔̙͝Q̴͎̲̞̝̐͜,͇̩̼̯̘̱͈̥͕͐͗̾̃͋̋̿͝Ŗ̶̮̟͔͎͖̰̹̩̇̈́͆͊̉͗̔͐͆͘ͅ,̛̛͚̭͉͚̞͖͖̓̏̔̇̄̇͠S̷̙̱͇̹͎̿͜,̸̙͆̿̑̈̌̓̊T̸̩̠͕̘̭̱̪͚̻̯̍̈́͆̀̀,̸̧̜̻̻̱͓͕̩̻̓̌Ų̵̮̦̻̣̙̝̱̗̍̈́̂̒̑́,̴̡̘͉̮͈̰̫̀͐͂̀̋V̶̡̖́̿̄,͔͐Ŵ̸̢̛͓̝̣͕̼̺̖̜͔͗͋̈̈̍̿͂,̴̥̩̌̆̏͌͘Ẍ̶̡̬̟̖́͆̔̎͑͑̕̚,̸̨̗̹͇͖̜̰͈̲͂̏̽̈́̔̽̈́͐̈Y̷͖͌͛̐̆͑́̆,̮̪̿̒Z̴̧̧̨̦͕̙͍̲͚̪͊̐̋͊̍̉́̑</string>
+    <string name="text_art9_numbers">0̴͕͎̰̻͌̑̄͜,̴̧̜̭̣́̐̊̉̅͘͠1̵̡̪͔̹͚̝̑͛̌͘͝͝ͅ,͚̦͉́̈́͗̂̾̈́̇2̷̗̹̥͉͕͆͐͋,̸̞̠͉͙̗͖͎̓̾͗͋͐3̶̧̺͎̲͙͚̻̙̗̈́̊̓́̇̅̋͝͠,̴̺͓̗̹̝̬̌͛́̆̔͆̒̄4̷̡̡̜̬̣͙̓̿̐̀͑͐̎̑̓͠ͅ,̳̣͔̑̽̓̚5̸̣̬̙͙͔̰͐,͕͕̄̎̅̔͌̾6̸̛͚̥̤͔͕̫͌̀̇̈́̌͜,̸̡͔̲͉̺͓̻̦̉̄̋͂͘7̵̡̢͎̼̦͙͎̤͗͒̋̈́,̵̛̬̭̠̪̻̫͉̤̓̔́̑͛̋̓̐ͅ8̸̧̡̜̺͙͓͕̄̀̂̏̆̌̆̈́́͝,̵̡̺͓͊̃̎9̶̮̤͙͍̒͗͆̀́̽̒͊̕</string>
+
+    <string name="text_art10_small">ᵃ,𝐁,ℂ,∂,ε,ｆ,ᵍ,Ｈ,Ꭵ,ᒎ,𝔨,ℓ,Ⓜ,𝐧,Ｏ,𝓹,𝕢,尺,𝐬,Ⓣ,ⓤ,Ⓥ,ω,ⓧ,ʸ,Ⓩ</string>
+    <string name="text_art10_caps">Ａ,в,ｃ,𝓓,ᵉ,ғ,𝓖,ｈ,เ,𝕛,𝔨,ㄥ,𝐦,几,Ø,𝐩,q,𝓡,𝓼,t,Ǘ,v,山,乂,ץ,ᶻ</string>
+    <string name="text_art10_numbers">Ѳ,１,❷,３,❹,➄,➅,❼,８,９</string>
+
+    <string name="text_art11_small">​🇦​,​🇧​,​🇨​,​🇩​,​🇪​,​🇫​,​🇬​,​🇭​,​🇮​,​🇯​,​🇰​,​🇱​,​🇲​,​🇳​,​🇴​,​🇵​,​🇶​,​🇷​,​🇸​,​🇹​,​🇺​,​🇻​,​🇼​,​🇽​,​🇾​,​🇿​</string>
+    <string name="text_art11_caps">​🇦​,​🇧​,​🇨​,​🇩​,​🇪​,​🇫​,​🇬​,​🇭​,​🇮​,​🇯​,​🇰​,​🇱​,​🇲​,​🇳​,​🇴​,​🇵​,​🇶​,​🇷​,​🇸​,​🇹​,​🇺​,​🇻​,​🇼​,​🇽​,​🇾​,​🇿​</string>
+    <string name="text_art11_numbers">０,１,２,３,４,５,６,７,８,９</string>
+
+    <string name="text_art12_small">ₐ,b,c,d,ₑ,f,g,ₕ,ᵢ,ⱼ,ₖ,ₗ,ₘ,ₙ,ₒ,ₚ,q,ᵣ,ₛ,ₜ,ᵤ,ᵥ,w,ₓ,y,z</string>
+    <string name="text_art12_caps">ₐ,B,C,D,ₑ,F,G,ₕ,ᵢ,ⱼ,ₖ,ₗ,ₘ,ₙ,ₒ,ₚ,Q,ᵣ,ₛ,ₜ,ᵤ,ᵥ,W,ₓ,Y,Z</string>
+    <string name="text_art12_numbers">0,1,2,3,4,5,6,7,8,9</string>
+
+    <string name="text_art13_small">ค,๒,ς,๔,є,Ŧ,ﻮ,ђ,เ,ן,к,ɭ,๓,ภ,๏,ק,ợ,г,ร,Շ,ย,ש,ฬ,א,ץ,չ</string>
+    <string name="text_art13_caps">ค,๒,ς,๔,є,Ŧ,ﻮ,ђ,เ,ן,к,ɭ,๓,ภ,๏,ק,ợ,г,ร,Շ,ย,ש,ฬ,א,ץ,չ</string>
+    <string name="text_art13_numbers">0,1,2,3,4,5,6,7,8,9</string>
+
+    <string name="text_art14_small">α,Ⴆ,ƈ,ԃ,ҽ,ϝ,ɠ,ԋ,ι,ʝ,ƙ,ʅ,ɱ,ɳ,σ,ρ,ϙ,ɾ,ʂ,ƚ,υ,ʋ,ɯ,x,ყ,ȥ</string>
+    <string name="text_art14_caps">ǟ,ɮ,ƈ,ɖ,ɛ,ʄ,ɢ,ɦ,ɨ,ʝ,ӄ,ʟ,ʍ,ռ,օ,ք,զ,ʀ,ֆ,ȶ,ʊ,ʋ,ա,Ӽ,ʏ,ʐ</string>
+    <string name="text_art14_numbers">0,1,2,3,4,5,6,7,8,9</string>
+
+    <string name="text_art15_small">𝐚,𝐛,𝐜,𝐝,𝐞,𝐟,𝐠,𝐡,𝐢,𝐣,𝐤,𝐥,𝐦,𝐧,𝐨,𝐩,𝐪,𝐫,𝐬,𝐭,𝐮,𝐯,𝐰,𝐱,𝐲,𝐳</string>
+    <string name="text_art15_caps">𝐀,𝐁,𝐂,𝐃,𝐄,𝐅,𝐆,𝐇,𝐈,𝐉,𝐊,𝐋,𝐌,𝐍,𝐎,𝐏,𝐐,𝐑,𝐒,𝐓,𝐔,𝐕,𝐖,𝐗,𝐘,𝐙</string>
+    <string name="text_art15_numbers">𝟎,𝟏,𝟐,𝟑,𝟒,𝟓,𝟔,𝟕,𝟖,𝟗</string>
+
+    <string name="text_art16_small">𝐚,𝐛,𝐜,𝐝,𝐞,𝐟,𝐠,𝐡,𝐢,𝐣,𝐤,𝐥,𝐦,𝐧,𝐨,𝐩,𝐪,𝐫,𝐬,𝐭,𝐮,𝐯,𝐰,𝐱,𝐲,𝐳</string>
+    <string name="text_art16_caps">𝐀,𝐁,𝐂,𝐃,𝐄,𝐅,𝐆,𝐇,𝐈,𝐉,𝐊,𝐋,𝐌,𝐍,𝐎,𝐏,𝐐,𝐑,𝐒,𝐓,𝐔,𝐕,𝐖,𝐗,𝐘,𝐙</string>
+    <string name="text_art16_numbers">𝟎,𝟏,𝟐,𝟑,𝟒,𝟓,𝟔,𝟕,𝟖,𝟗</string>
+
+    <string name="text_art17_small">𝘢,𝘣,𝘤,𝘥,𝘦,𝘧,𝘨,𝘩,𝘪,𝘫,𝘬,𝘭,𝘮,𝘯,𝘰,𝘱,𝘲,𝘳,𝘴,𝘵,𝘶,𝘷,𝘸,𝘹,𝘺,𝘻</string>
+    <string name="text_art17_caps">𝘈,𝘉,𝘊,𝘋,𝘌,𝘍,𝘎,𝘏,𝘐,𝘑,𝘒,𝘓,𝘔,𝘕,𝘖,𝘗,𝘘,𝘙,𝘚,𝘛,𝘜,𝘝,𝘞,𝘟,𝘠,𝘡</string>
+    <string name="text_art17_numbers">0,1,2,3,4,5,6,7,8,9</string>
+
+    <string name="text_art18_small">𝙖,𝙗,𝙘,𝙙,𝙚,𝙛,𝙜,𝙝,𝙞,𝙟,𝙠,𝙡,𝙢,𝙣,𝙤,𝙥,𝙦,𝙧,𝙨,𝙩,𝙪,𝙫,𝙬,𝙭,𝙮,𝙯</string>
+    <string name="text_art18_caps">𝘼,𝘽,𝘾,𝘿,𝙀,𝙁,𝙂,𝙃,𝙄,𝙅,𝙆,𝙇,𝙈,𝙉,𝙊,𝙋,𝙌,𝙍,𝙎,𝙏,𝙐,𝙑,𝙒,𝙓,𝙔,𝙕</string>
+    <string name="text_art18_numbers">0,1,2,3,4,5,6,7,8,9</string>
+
+    <string name="text_art19_small">𝚊,𝚋,𝚌,𝚍,𝚎,𝚏,𝚐,𝚑,𝚒,𝚓,𝚔,𝚕,𝚖,𝚗,𝚘,𝚙,𝚚,𝚛,𝚜,𝚝,𝚞,𝚟,𝚠,𝚡,𝚢,𝚣</string>
+    <string name="text_art19_caps">𝙰,𝙱,𝙲,𝙳,𝙴,𝙵,𝙶,𝙷,𝙸,𝙹,𝙺,𝙻,𝙼,𝙽,𝙾,𝙿,𝚀,𝚁,𝚂,𝚃,𝚄,𝚅,𝚆,𝚇,𝚈,𝚉</string>
+    <string name="text_art19_numbers">𝟶,𝟷,𝟸,𝟹,𝟺,𝟻,𝟼,𝟽,𝟾,𝟿</string>
+
+    <string name="text_art20_small">Λ,B,ᄃ,D,Σ,F,G,Ή,I,J,K,ᄂ,M,П,Ө,P,Q,Я,Ƨ,Ƭ,Ц,V,Щ,X,Y,Z</string>
+    <string name="text_art20_caps">Λ,B,ᄃ,D,Σ,F,G,Ή,I,J,K,ᄂ,M,П,Ө,P,Q,Я,Ƨ,Ƭ,Ц,V,Щ,X,Y,Z</string>
+    <string name="text_art20_numbers">0,1,2,3,4,5,6,7,8,9</string>
+
+    <string name="text_art21_small">α,в,¢,∂,є,ƒ,g,н,ι,נ,к,ℓ,м,η,σ,ρ,q,я,ѕ,т,υ,ν,ω,χ,у,z</string>
+    <string name="text_art21_caps">α,в,¢,∂,є,ƒ,g,н,ι,נ,к,ℓ,м,η,σ,ρ,q,я,ѕ,т,υ,ν,ω,χ,у,z</string>
+    <string name="text_art21_numbers">0,1,2,3,4,5,6,7,8,9</string>
+
+    <string name="text_art22_small">α,в,¢,∂,є,ƒ,g,н,ι,נ,к,ℓ,м,η,σ,ρ,q,я,ѕ,т,υ,ν,ω,χ,у,z</string>
+    <string name="text_art22_caps">α,в,¢,∂,є,ƒ,g,н,ι,נ,к,ℓ,м,η,σ,ρ,q,я,ѕ,т,υ,ν,ω,χ,у,z</string>
+    <string name="text_art22_numbers">0,1,2,3,4,5,6,7,8,9</string>
+
+    <string name="text_art23_small">å,ß,¢,Ð,ê,£,g,h,ï,j,k,l,m,ñ,ð,þ,q,r,§,†,µ,v,w,x,¥,z</string>
+    <string name="text_art23_caps">Ä,ß,Ç,Ð,È,£,G,H,Ì,J,K,L,M,ñ,Ö,þ,Q,R,§,†,Ú,V,W,×,¥,Z</string>
+    <string name="text_art23_numbers">0,1,2,3,4,5,6,7,8,9</string>
+
+    <string name="text_art24_small">₳,฿,₵,Đ,Ɇ,₣,₲,Ⱨ,ł,J,₭,Ⱡ,₥,₦,Ø,₱,Q,Ɽ,₴,₮,Ʉ,V,₩,Ӿ,Ɏ,Ⱬ</string>
+    <string name="text_art24_caps">₳,฿,₵,Đ,Ɇ,₣,₲,Ⱨ,ł,J,₭,Ⱡ,₥,₦,Ø,₱,Q,Ɽ,₴,₮,Ʉ,V,₩,Ӿ,Ɏ,Ⱬ</string>
+    <string name="text_art24_numbers">0,1,2,3,4,5,6,7,8,9</string>
+
+    <string name="text_art25_small">卂,乃,匚,ᗪ,乇,千,Ꮆ,卄,丨,ﾌ,Ҝ,ㄥ,爪,几,ㄖ,卩,Ɋ,尺,丂,ㄒ,ㄩ,ᐯ,山,乂,ㄚ,乙</string>
+    <string name="text_art25_caps">卂,乃,匚,ᗪ,乇,千,Ꮆ,卄,丨,ﾌ,Ҝ,ㄥ,爪,几,ㄖ,卩,Ɋ,尺,丂,ㄒ,ㄩ,ᐯ,山,乂,ㄚ,乙</string>
+    <string name="text_art25_numbers">0,1,2,3,4,5,6,7,8,9</string>
+
+    <string name="text_art26_small">ﾑ,乃,ᄃ,り,乇,ｷ,ム,ん,ﾉ,ﾌ,ズ,ﾚ,ﾶ,刀,の,ｱ,ゐ,尺,丂,ｲ,ひ,√,W,ﾒ,ﾘ,乙</string>
+    <string name="text_art26_caps">ﾑ,乃,ᄃ,り,乇,ｷ,ム,ん,ﾉ,ﾌ,ズ,ﾚ,ﾶ,刀,の,ｱ,ゐ,尺,丂,ｲ,ひ,√,W,ﾒ,ﾘ,乙</string>
+    <string name="text_art26_numbers">0,1,2,3,4,5,6,7,8,9</string>
+
+    <string name="text_art27_small">【a】,【b】,【c】,【d】,【e】,【f】,【g】,【h】,【i】,【j】,【k】,【l】,【m】,【n】,【o】,【p】,【q】,【r】,【s】,【t】,【u】,【v】,【w】,【x】,【y】,【z】</string>
+    <string name="text_art27_caps">【A】,【B】,【C】,【D】,【E】,【F】,【G】,【H】,【I】,【J】,【K】,【L】,【M】,【N】,【O】,【P】,【Q】,【R】,【S】,【T】,【U】,【V】,【W】,【X】,【Y】,【Z】</string>
+    <string name="text_art27_numbers">【0】,【1】,【2】,【3】,【4】,【5】,【6】,【7】,【8】,【9】</string>
+
+    <string name="text_art28_small">『a』,『b』,『c』,『d』,『e』,『f』,『g』,『h』,『i』,『j』,『k』,『l』,『m』,『n』,『o』,『p』,『q』,『r』,『s』,『t』,『u』,『v』,『w』,『x』,『y』,『z』</string>
+    <string name="text_art28_caps">『A』,『B』,『C』,『D』,『E』,『F』,『G』,『H』,『I』,『J』,『K』,『L』,『M』,『N』,『O』,『P』,『Q』,『R』,『S』,『T』,『U』,『V』,『W』,『X』,『Y』,『Z』</string>
+    <string name="text_art28_numbers">『0』,『1』,『2』,『3』,『4』,『5』,『6』,『7』,『8』,『9』</string>
+
+    <string name="text_art29_small">≋a≋,≋b≋,≋c≋,≋d≋,≋e≋,≋f≋,≋g≋,≋h≋,≋i≋,≋j≋,≋k≋,≋l≋,≋m≋,≋n≋,≋o≋,≋p≋,≋q≋,≋r≋,≋s≋,≋t≋,≋u≋,≋v≋,≋w≋,≋x≋,≋y≋,≋z≋</string>
+    <string name="text_art29_caps">≋A≋,≋B≋,≋C≋,≋D≋,≋E≋,≋F≋,≋G≋,≋H≋,≋I≋,≋J≋,≋K≋,≋L≋,≋M≋,≋N≋,≋O≋,≋P≋,≋Q≋,≋R≋,≋S≋,≋T≋,≋U≋,≋V≋,≋W≋,≋X≋,≋Y≋,≋Z≋</string>
+    <string name="text_art29_numbers">≋0≋,≋1≋,≋2≋,≋3≋,≋4≋,≋5≋,≋6≋,≋7≋,≋8≋,≋9≋</string>
+
+    <string name="text_art30_small">░a░,░b░,░c░,░d░,░e░,░f░,░g░,░h░,░i░,░j░,░k░,░l░,░m░,░n░,░o░,░p░,░q░,░r░,░s░,░t░,░u░,░v░,░w░,░x░,░y░,░z░</string>
+    <string name="text_art30_caps">░A░,░B░,░C░,░D░,░E░,░F░,░G░,░H░,░I░,░J░,░K░,░L░,░M░,░N░,░O░,░P░,░Q░,░R░,░S░,░T░,░U░,░V░,░W░,░X░,░Y░,░Z░</string>
+    <string name="text_art30_numbers">░0░,░1░,░2░,░3░,░4░,░5░,░6░,░7░,░8░,░9░</string>
+
+    <string name="text_art31_small">[̲̅a],[̲̅b],[̲̅c],[̲̅d],[̲̅e],[̲̅f],[̲̅g],[̲̅h],[̲̅i],[̲̅j],[̲̅k],[̲̅l],[̲̅m],[̲̅n],[̲̅o],[̲̅p],[̲̅q],[̲̅r],[̲̅s],[̲̅t],[̲̅u],[̲̅v],[̲̅w],[̲̅x],[̲̅y],[̲̅z]</string>
+    <string name="text_art31_caps">[̲̅A],[̲̅B],[̲̅C],[̲̅D],[̲̅E],[̲̅F],[̲̅G],[̲̅H],[̲̅I],[̲̅J],[̲̅K],[̲̅L],[̲̅M],[̲̅N],[̲̅O],[̲̅P],[̲̅Q],[̲̅R],[̲̅S],[̲̅T],[̲̅U],[̲̅V],[̲̅W],[̲̅X],[̲̅Y],[̲̅Z]</string>
+    <string name="text_art31_numbers">[̲̅0],[̲̅1],[̲̅2],[̲̅3],[̲̅4],[̲̅5],[̲̅6],[̲̅7],[̲̅8],[̲̅9]</string>
+
+    <string name="text_art32_small">a҉,҉b҉,҉c҉,҉d҉,҉e҉,҉f҉,҉g҉,҉h҉,҉i҉,҉j҉,҉k҉,҉l҉,҉m҉,҉n҉,҉o҉,҉p҉,҉q҉,҉r҉,҉s҉,҉t҉,҉u҉,҉v҉,҉w҉,҉x҉,҉y҉,҉z҉</string>
+    <string name="text_art32_caps">A҉,҉B҉,҉C҉,҉D҉,҉E҉,҉F҉,҉G҉,҉H҉,҉I҉,҉J҉,҉K҉,҉L҉,҉M҉,҉N҉,҉O҉,҉P҉,҉Q҉,҉R҉,҉S҉,҉T҉,҉U҉,҉V҉,҉W҉,҉X҉,҉Y҉,҉Z҉</string>
+    <string name="text_art32_numbers">0҉,҉1҉,҉2҉,҉3҉,҉4҉,҉5҉,҉6҉,҉7҉,҉8҉,҉9҉</string>
+
+    <string name="text_art33_small">ᗩ,ᗷ,ᑕ,ᗪ,E,ᖴ,G,ᕼ,I,ᒍ,K,ᒪ,ᗰ,ᑎ,O,ᑭ,ᑫ,ᖇ,ᔕ,T,ᑌ,ᐯ,ᗯ,᙭,Y,ᘔ</string>
+    <string name="text_art33_caps">ᗩ,ᗷ,ᑕ,ᗪ,E,ᖴ,G,ᕼ,I,ᒍ,K,ᒪ,ᗰ,ᑎ,O,ᑭ,ᑫ,ᖇ,ᔕ,T,ᑌ,ᐯ,ᗯ,᙭,Y,ᘔ</string>
+    <string name="text_art33_numbers">0,1,2,3,4,5,6,7,8,9</string>
+
+    <string name="text_art34_small">ᗩ,ᗷ,ᑢ,ᕲ,ᘿ,ᖴ,ᘜ,ᕼ,ᓰ,ᒚ,ᖽᐸ,ᒪ,ᘻ,ᘉ,ᓍ,ᕵ,ᕴ,ᖇ,S,ᖶ,ᑘ,ᐺ,ᘺ,᙭,ᖻ,ᗱ</string>
+    <string name="text_art34_caps">ᗩ,ᗷ,ᑢ,ᕲ,ᘿ,ᖴ,ᘜ,ᕼ,ᓰ,ᒚ,ᖽᐸ,ᒪ,ᘻ,ᘉ,ᓍ,ᕵ,ᕴ,ᖇ,S,ᖶ,ᑘ,ᐺ,ᘺ,᙭,ᖻ,ᗱ</string>
+    <string name="text_art34_numbers">0,1,2,3,4,5,6,7,8,9</string>
+
+    <string name="text_art35_small">a̶,b̶,c̶,d̶,e̶,f̶,g̶,h̶,i̶,j̶,k̶,l̶,m̶,n̶,o̶,p̶,q̶,r̶,s̶,t̶,u̶,v̶,w̶,x̶,y̶,z̶</string>
+    <string name="text_art35_caps">A̶,B̶,C̶,D̶,E̶,F̶,G̶,H̶,I̶,J̶,K̶,L̶,M̶,N̶,O̶,P̶,Q̶,R̶,S̶,T̶,U̶,V̶,W̶,X̶,Y̶,Z̶</string>
+    <string name="text_art35_numbers">0̶,1̶,2̶,3̶,4̶,5̶,6̶,7̶,8̶,9̶</string>
+
+    <string name="text_art36_small">a̷,b̷,c̷,d̷,e̷,f̷,g̷,h̷,i̷,j̷,k̷,l̷,m̷,n̷,o̷,p̷,q̷,r̷,s̷,t̷,u̷,v̷,w̷,x̷,y̷,z̷</string>
+    <string name="text_art36_caps">A̷,B̷,C̷,D̷,E̷,F̷,G̷,H̷,I̷,J̷,K̷,L̷,M̷,N̷,O̷,P̷,Q̷,R̷,S̷,T̷,U̷,V̷,W̷,X̷,Y̷,Z̷</string>
+    <string name="text_art36_numbers">0̷,1̷,2̷,3̷,4̷,5̷,6̷,7̷,8̷,9̷</string>
+
+    <string name="text_art37_small">a̲,̲b̲,̲c̲,̲d̲,̲e̲,̲f̲,̲g̲,̲h̲,̲i̲,̲j̲,̲k̲,̲l̲,̲m̲,̲n̲,̲o̲,̲p̲,̲q̲,̲r̲,̲s̲,̲t̲,̲u̲,̲v̲,̲w̲,̲x̲,̲y̲,̲z̲</string>
+    <string name="text_art37_caps">A̲,̲B̲,̲C̲,̲D̲,̲E̲,̲F̲,̲G̲,̲H̲,̲I̲,̲J̲,̲K̲,̲L̲,̲M̲,̲N̲,̲O̲,̲P̲,̲Q̲,̲R̲,̲S̲,̲T̲,̲U̲,̲V̲,̲W̲,̲X̲,̲Y̲,̲Z̲</string>
+    <string name="text_art37_numbers">0̲,̲1̲,̲2̲,̲3̲,̲4̲,̲5̲,̲6̲,̲7̲,̲8̲,̲9̲</string>
+
+    <string name="text_art38_small">a̳,̳b̳,̳c̳,̳d̳,̳e̳,̳f̳,̳g̳,̳h̳,̳i̳,̳j̳,̳k̳,̳l̳,̳m̳,̳n̳,̳o̳,̳p̳,̳q̳,̳r̳,̳s̳,̳t̳,̳u̳,̳v̳,̳w̳,̳x̳,̳y̳,̳z̳</string>
+    <string name="text_art38_caps">A̳,̳B̳,̳C̳,̳D̳,̳E̳,̳F̳,̳G̳,̳H̳,̳I̳,̳J̳,̳K̳,̳L̳,̳M̳,̳N̳,̳O̳,̳P̳,̳Q̳,̳R̳,̳S̳,̳T̳,̳U̳,̳V̳,̳W̳,̳X̳,̳Y̳,̳Z̳</string>
+    <string name="text_art38_numbers">0̳,̳1̳,̳2̳,̳3̳,̳4̳,̳5̳,̳6̳,̳7̳,̳8̳,̳9̳</string>
+
+    <string name="text_art39_small">a̾,̾b̾,̾c̾,̾d̾,̾e̾,̾f̾,̾g̾,̾h̾,̾i̾,̾j̾,̾k̾,̾l̾,̾m̾,̾n̾,̾o̾,̾p̾,̾q̾,̾r̾,̾s̾,̾t̾,̾u̾,̾v̾,̾w̾,̾x̾,̾y̾,̾z̾z̳̲</string>
+    <string name="text_art39_caps">A̾,̾B̾,̾C̾,̾D̾,̾E̾,̾F̾,̾G̾,̾H̾,̾I̾,̾J̾,̾K̾,̾L̾,̾M̾,̾N̾,̾O̾,̾P̾,̾Q̾,̾R̾,̾S̾,̾T̾,̾U̾,̾V̾,̾W̾,̾X̾,̾Y̾,̾Z̾Z̳</string>
+    <string name="text_art39_numbers">0̾,̾1̾,̾2̾,̾3̾,̾4̾,̾5̾,̾6̾,̾7̾,̾8̾,̾9̾</string>
+
+    <string name="text_art40_small">a♥,♥b♥,♥c♥,♥d♥,♥e♥,♥f♥,♥g♥,♥h♥,♥i♥,♥j♥,♥k♥,♥l♥,♥m♥,♥n♥,♥o♥,♥p♥,♥q♥,♥r♥,♥s♥,♥t♥,♥u♥,♥v♥,♥w♥,♥x♥,♥y♥,♥z̳̲</string>
+    <string name="text_art40_caps">A♥,♥B♥,♥C♥,♥D♥,♥E♥,♥F♥,♥G♥,♥H♥,♥I♥,♥J♥,♥K♥,♥L♥,♥M♥,♥N♥,♥O♥,♥P♥,♥Q♥,♥R♥,♥S♥,♥T♥,♥U♥,♥V♥,♥W♥,♥X♥,♥Y♥,♥Z</string>
+    <string name="text_art40_numbers">0♥,♥1♥,♥2♥,♥3♥,♥4♥,♥5♥,♥6♥,♥7♥,♥8♥,♥9</string>
+
+    <string name="text_art41_small">a͎,͎b͎,͎c͎,͎d͎,͎e͎,͎f͎,͎g͎,͎h͎,͎i͎,͎j͎,͎k͎,͎l͎,͎m͎,͎n͎,͎o͎,͎p͎,͎q͎,͎r͎,͎s͎,͎t͎,͎u͎,͎v͎,͎w͎,͎x͎,͎y͎,͎z͎</string>
+    <string name="text_art41_caps">A͎,͎B͎,͎C͎,͎D͎,͎E͎,͎F͎,͎G͎,͎H͎,͎I͎,͎J͎,͎K͎,͎L͎,͎M͎,͎N͎,͎O͎,͎P͎,͎Q͎,͎R͎,͎S͎,͎T͎,͎U͎,͎V͎,͎W͎,͎X͎,͎Y͎,͎Z͎</string>
+    <string name="text_art41_numbers">0͎,͎1͎,͎2͎,͎3͎,͎4͎,͎5͎,͎6͎,͎7͎,͎8͎,͎9͎</string>
+
+    <string name="text_art42_small">a͓̽,͓̽b͓̽,͓̽c͓̽,͓̽d͓̽,͓̽e͓̽,͓̽f͓̽,͓̽g͓̽,͓̽h͓̽,͓̽i͓̽,͓̽j͓̽,͓̽k͓̽,͓̽l͓̽,͓̽m͓̽,͓̽n͓̽,͓̽o͓̽,͓̽p͓̽,͓̽q͓̽,͓̽r͓̽,͓̽s͓̽,͓̽t͓̽,͓̽u͓̽,͓̽v͓̽,͓̽w͓̽,͓̽x͓̽,͓̽y͓̽,͓̽z͓̽z͎</string>
+    <string name="text_art42_caps">A͓̽,͓̽B͓̽,͓̽C͓̽,͓̽D͓̽,͓̽E͓̽,͓̽F͓̽,͓̽G͓̽,͓̽H͓̽,͓̽I͓̽,͓̽J͓̽,͓̽K͓̽,͓̽L͓̽,͓̽M͓̽,͓̽N͓̽,͓̽O͓̽,͓̽P͓̽,͓̽Q͓̽,͓̽R͓̽,͓̽S͓̽,͓̽T͓̽,͓̽U͓̽,͓̽V͓̽,͓̽W͓̽,͓̽X͓̽,͓̽Y͓̽,͓̽Z͓̽</string>
+    <string name="text_art42_numbers">0͓̽,͓̽1͓̽,͓̽2͓̽,͓̽3͓̽,͓̽4͓̽,͓̽5͓̽,͓̽6͓̽,͓̽7͓̽,͓̽8͓̽,͓̽9͓̽</string>
+
+</resources>

@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto">
+    <item
+        android:id="@+id/filter"
+        android:icon="@drawable/ic_filter"
+        android:title="@string/menu_item_select"
+        app:showAsAction="always" />
+
+    <item
+        android:id="@+id/uiMode"
+        android:icon="@drawable/ic_day"
+        android:title="@string/menu_item_ui_mode"
+        app:showAsAction="ifRoom" />
+
+    <item android:title="@string/menu_item_about" />
+</menu>
