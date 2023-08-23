@@ -1,9 +1,17 @@
 <resources>
-    <style name="Theme.WhatsappStatusSaver" parent="Theme.Material3.DayNight.NoActionBar">
+    <style name="Theme.WhatsappStatusSaver.Dark" parent="Theme.Material3.DayNight.NoActionBar">
         <item name="colorPrimary">@color/accentNight</item>
         <item name="colorPrimaryDark">@color/primaryDarkNight</item>
         <item name="colorAccent">@color/accentNight</item>
         <item name="android:textColorSecondary">@android:color/white</item>
         <item name="fontFamily">@font/product_sans</item>
+        <item name="windowSplashScreenAnimationDuration">1000</item>
+        <item name="postSplashScreenTheme">@style/Theme.WhatsappStatusSaver</item>
+    </style>
+    <style name="Theme.WhatsappStatusSaver.Splash" parent="Theme.SplashScreen">
+        <item name="windowSplashScreenAnimationDuration">10</item>
+        <item name="postSplashScreenTheme">@style/Theme.WhatsappStatusSaver</item>
+        <item name="windowSplashScreenAnimatedIcon">@drawable/splash</item>
+        <item name="android:windowLightStatusBar">false</item>
     </style>
 </resources>

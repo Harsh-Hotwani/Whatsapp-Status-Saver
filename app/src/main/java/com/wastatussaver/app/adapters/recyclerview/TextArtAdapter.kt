@@ -1,4 +1,4 @@
-package com.sanatanidevs.whatsappstatussaver.adapters.recyclerview
+package com.wastatussaver.app.adapters.recyclerview
 
 import android.content.ClipData
 import android.content.ClipboardManager
@@ -9,8 +9,8 @@ import android.view.LayoutInflater
 import android.view.ViewGroup
 import android.widget.Toast
 import androidx.recyclerview.widget.RecyclerView
-import com.sanatanidevs.whatsappstatussaver.R
-import com.sanatanidevs.whatsappstatussaver.databinding.AdapterTextArtBinding
+import com.wastatussaver.app.R
+import com.wastatussaver.app.databinding.AdapterTextArtBinding
 
 
 class TextArtAdapter(

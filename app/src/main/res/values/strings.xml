@@ -63,9 +63,10 @@
     <string name="radio_button_whatsapp_both">Both (User and Business)</string>
 
     <!-- Configuration for Admob -->
-    <string name="admob_app_id">ca-app-pub-3940256099942544~3347511713</string>
-    <string name="admob_banner_id">ca-app-pub-3940256099942544/6300978111</string>
-    <string name="admob_interstitial_id">ca-app-pub-3940256099942544/1033173712</string>
+    <string name="admob_app_id">ca-app-pub-6131136141189695~5046855344</string>
+    <string name="admob_banner_id">ca-app-pub-6131136141189695/3130891023</string>
+    <string name="admob_interstitial_id">ca-app-pub-6131136141189695/7158013369</string>
+    <string name="admob_appopen_id">ca-app-pub-6131136141189695/5370041556</string>
 
     <!-- Hint for EditTexts -->
     <string name="hint_enter_text">Enter your text</string>

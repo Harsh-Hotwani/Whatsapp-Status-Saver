@@ -1,4 +1,4 @@
-package com.sanatanidevs.whatsappstatussaver.adapters.recyclerview
+package com.wastatussaver.app.adapters.recyclerview
 
 import android.view.View
 import androidx.recyclerview.widget.RecyclerView

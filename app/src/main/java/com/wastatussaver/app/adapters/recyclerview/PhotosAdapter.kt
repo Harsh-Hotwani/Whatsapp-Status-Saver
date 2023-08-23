@@ -1,17 +1,18 @@
-package com.sanatanidevs.whatsappstatussaver.adapters.recyclerview
+package com.wastatussaver.app.adapters.recyclerview
 
 import android.content.Context
 import android.net.Uri
 import android.view.LayoutInflater
+import android.view.View
 import android.view.ViewGroup
 import androidx.recyclerview.widget.RecyclerView
 import com.bumptech.glide.Glide
-import com.sanatanidevs.whatsappstatussaver.databinding.AdapterStatusBinding
-import com.sanatanidevs.whatsappstatussaver.listeners.FileClickListener
-import com.sanatanidevs.whatsappstatussaver.utils.PATTERN_URI_SCHEME
+import com.wastatussaver.app.databinding.AdapterStatusBinding
+import com.wastatussaver.app.listeners.FileClickListener
+import com.wastatussaver.app.utils.PATTERN_URI_SCHEME
 import java.io.File
 
-class VideosAdapter(private val context: Context, private val videos: ArrayList<String>, private val fileClickListener: FileClickListener) :
+class PhotosAdapter(private val context: Context, private val images: ArrayList<String>, private val fileClickListener: FileClickListener) :
     RecyclerView.Adapter<BlankViewHolder>() {
     private lateinit var binding: AdapterStatusBinding
 
@@ -21,7 +22,7 @@ class VideosAdapter(private val context: Context, private val videos: ArrayList<
     }
 
     override fun onBindViewHolder(holder: BlankViewHolder, position: Int) {
-        val path = videos[position]
+        val path = images[position]
         if (path.contains(PATTERN_URI_SCHEME)) {
             Glide.with(context)
                 .load(Uri.parse(path))
@@ -31,13 +32,14 @@ class VideosAdapter(private val context: Context, private val videos: ArrayList<
                 .load(File(path))
                 .into(binding.statusPic)
         }
+        binding.videoIcon.visibility = View.GONE
         binding.root.setOnClickListener{
             fileClickListener.fileClicked(path)
         }
     }
 
     override fun getItemCount(): Int {
-        return videos.size
+        return images.size
     }
 
     override fun getItemId(position: Int): Long {

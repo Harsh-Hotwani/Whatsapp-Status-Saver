@@ -1,4 +1,4 @@
-package com.sanatanidevs.whatsappstatussaver.utils
+package com.wastatussaver.app.utils
 
 enum class AppType(val value: String) {
     WHATSAPP_USER("WhatsApp User"),

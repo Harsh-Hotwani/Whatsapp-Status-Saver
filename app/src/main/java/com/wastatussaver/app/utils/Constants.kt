@@ -1,4 +1,4 @@
-package com.sanatanidevs.whatsappstatussaver.utils
+package com.wastatussaver.app.utils
 
 const val PACKAGE_WHATSAPP = "com.whatsapp"
 const val PACKAGE_WHATSAPP_BUSINESS = "com.whatsapp.w4b"
@@ -41,7 +41,7 @@ const val FILE_DATE_FORMAT = "yyyyMMdd_HHmmss"
 const val PATTERN_URI_SCHEME = "://"
 const val PACKAGE_URI_SCHEME = "package"
 
-const val FILE_PROVIDER_AUTHORITY = "com.sanatanidevs.whatsappstatussaver.provider"
+const val FILE_PROVIDER_AUTHORITY = "com.wastatussaver.app.provider"
 
 const val PERMISSION_REQUEST_CODE = 1010
 

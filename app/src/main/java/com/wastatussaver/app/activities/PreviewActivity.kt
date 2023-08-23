@@ -1,12 +1,13 @@
-package com.sanatanidevs.whatsappstatussaver.activities
+package com.wastatussaver.app.activities
 
 import android.app.Activity
-import android.content.Context
+import android.content.ContentValues
 import android.content.Intent
-import android.media.MediaScannerConnection
 import android.net.Uri
+import android.os.Build
 import android.os.Bundle
 import android.os.Environment
+import android.provider.MediaStore
 import android.view.Menu
 import android.view.MenuItem
 import android.view.View
@@ -15,55 +16,72 @@ import androidx.activity.OnBackPressedCallback
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.content.FileProvider
 import com.bumptech.glide.Glide
+import com.google.android.gms.ads.AdListener
+import com.google.android.gms.ads.AdRequest
+import com.google.android.gms.ads.FullScreenContentCallback
+import com.google.android.gms.ads.LoadAdError
+import com.google.android.gms.ads.MobileAds
+import com.google.android.gms.ads.interstitial.InterstitialAd
+import com.google.android.gms.ads.interstitial.InterstitialAdLoadCallback
 import com.google.android.material.snackbar.Snackbar
-import com.sanatanidevs.whatsappstatussaver.R
-import com.sanatanidevs.whatsappstatussaver.databinding.ActivityPreviewBinding
-import com.sanatanidevs.whatsappstatussaver.utils.EXTRA_PREVIEW_FILE_PATH
-import com.sanatanidevs.whatsappstatussaver.utils.FILE_DATE_FORMAT
-import com.sanatanidevs.whatsappstatussaver.utils.FILE_EXTENSION_IMAGE
-import com.sanatanidevs.whatsappstatussaver.utils.FILE_EXTENSION_VIDEO
-import com.sanatanidevs.whatsappstatussaver.utils.FILE_PROVIDER_AUTHORITY
-import com.sanatanidevs.whatsappstatussaver.utils.MIME_TYPE_IMAGE
-import com.sanatanidevs.whatsappstatussaver.utils.MIME_TYPE_VIDEO
-import com.sanatanidevs.whatsappstatussaver.utils.PATTERN_URI_SCHEME
-import com.sanatanidevs.whatsappstatussaver.utils.STATUS_DIRECTORY_NAME
-import com.sanatanidevs.whatsappstatussaver.utils.STATUS_FILE_PREFIX
+import com.wastatussaver.app.R
+import com.wastatussaver.app.databinding.ActivityPreviewBinding
+import com.wastatussaver.app.utils.EXTRA_PREVIEW_FILE_PATH
+import com.wastatussaver.app.utils.FILE_DATE_FORMAT
+import com.wastatussaver.app.utils.FILE_EXTENSION_IMAGE
+import com.wastatussaver.app.utils.FILE_EXTENSION_VIDEO
+import com.wastatussaver.app.utils.FILE_PROVIDER_AUTHORITY
+import com.wastatussaver.app.utils.MIME_TYPE_IMAGE
+import com.wastatussaver.app.utils.MIME_TYPE_VIDEO
+import com.wastatussaver.app.utils.PATTERN_URI_SCHEME
+import com.wastatussaver.app.utils.STATUS_FILE_PREFIX
 import org.apache.commons.io.IOUtils
 import java.io.File
 import java.io.FileInputStream
 import java.io.FileOutputStream
-import java.io.IOException
 import java.io.InputStream
+import java.io.OutputStream
 import java.text.SimpleDateFormat
 import java.util.Date
 import java.util.Locale
+
 
 class PreviewActivity : AppCompatActivity() {
     private lateinit var binding: ActivityPreviewBinding
     private lateinit var path: String
     private var isVideo = false
     private var isUri = false
+    private var forFinish = false
     private val onBackPressedCallback: OnBackPressedCallback =
         object : OnBackPressedCallback(true) {
             override fun handleOnBackPressed() {
-                startActivity(Intent(this@PreviewActivity, MainActivity::class.java))
-                finish()
+                if(interstitialAd != null){
+                    forFinish = true
+                    interstitialAd?.show(this@PreviewActivity)
+                }else{
+                    finish()
+                }
             }
         }
-
+    private var interstitialAd: InterstitialAd? = null
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         binding = ActivityPreviewBinding.inflate(layoutInflater)
         setContentView(binding.root)
         setSupportActionBar(binding.appToolbar)
+        loadAds()
         path = intent.getStringExtra(EXTRA_PREVIEW_FILE_PATH) ?: ""
         isVideo = path.endsWith(FILE_EXTENSION_VIDEO)
         isUri = path.contains(PATTERN_URI_SCHEME)
         onBackPressedDispatcher.addCallback(this, onBackPressedCallback)
         binding.run {
             appToolbar.setNavigationOnClickListener {
-                startActivity(Intent(this@PreviewActivity, MainActivity::class.java))
-                finish()
+                if(interstitialAd != null){
+                    forFinish = true
+                    interstitialAd?.show(this@PreviewActivity)
+                }else{
+                    finish()
+                }
             }
             if (path.isNotBlank()) {
                 if (isUri) {
@@ -117,6 +135,11 @@ class PreviewActivity : AppCompatActivity() {
                 }
             }
             saveButton.setOnClickListener {
+                if(interstitialAd != null){
+                    interstitialAd?.show(this@PreviewActivity)
+                }else{
+                    loadInterstitial()
+                }
                 val inputStream = if (isUri) {
                     contentResolver.openInputStream(Uri.parse(path))
                 } else {
@@ -124,7 +147,7 @@ class PreviewActivity : AppCompatActivity() {
                 }
 
                 if (inputStream != null) {
-                    saveFileToGallery(inputStream, isVideo)
+                    saveMediaToStorage(inputStream)
                 } else {
                     Snackbar.make(
                         root,
@@ -134,8 +157,6 @@ class PreviewActivity : AppCompatActivity() {
                 }
             }
         }
-
-
     }
 
     override fun onResume() {
@@ -146,12 +167,13 @@ class PreviewActivity : AppCompatActivity() {
             }
         }
     }
+
     override fun onCreateOptionsMenu(menu: Menu?): Boolean {
         menuInflater.inflate(R.menu.menu_preview, menu)
         return super.onCreateOptionsMenu(menu)
     }
 
-    private fun saveFileToGallery(inputStream: InputStream, isVideo: Boolean){
+    private fun saveMediaToStorage(source: InputStream) {
         val fileExtension = if (isVideo) {
             FILE_EXTENSION_VIDEO
         } else {
@@ -165,30 +187,77 @@ class PreviewActivity : AppCompatActivity() {
         val timeStamp: String =
             SimpleDateFormat(FILE_DATE_FORMAT, Locale.getDefault()).format(Date())
         val fileName = "$STATUS_FILE_PREFIX$timeStamp$fileExtension"
-        try {
-            val storageDir = File(
-                Environment.getExternalStoragePublicDirectory(Environment.DIRECTORY_PICTURES),
-                STATUS_DIRECTORY_NAME
-            )
-            if (!storageDir.exists()) {
-                storageDir.mkdirs()
+        var fos: OutputStream? = null
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
+                val contentValues = ContentValues()
+                contentValues.put(MediaStore.MediaColumns.DISPLAY_NAME, fileName)
+                contentValues.put(MediaStore.MediaColumns.MIME_TYPE, mimeType)
+                contentValues.put(
+                    MediaStore.MediaColumns.RELATIVE_PATH,
+                    Environment.DIRECTORY_PICTURES
+                )
+                val uri = if(isVideo){
+                    MediaStore.Video.Media.EXTERNAL_CONTENT_URI
+                }else{
+                    MediaStore.Images.Media.EXTERNAL_CONTENT_URI
+                }
+                val fileUri: Uri? = contentResolver
+                    .insert(uri, contentValues)
+                try {
+                    if (fileUri != null) {
+                        fos = contentResolver.openOutputStream(fileUri)
+                    }else{
+                        Snackbar.make(
+                            binding.root,
+                            R.string.snackbar_text_error_saving_file,
+                            Snackbar.LENGTH_LONG
+                        ).show()
+                    }
+                } catch (e: java.lang.Exception) {
+                    Snackbar.make(
+                        binding.root,
+                        "${R.string.snackbar_text_error_saving_file} ${e.message}.",
+                        Snackbar.LENGTH_LONG
+                    ).show()
+                }
+        } else {
+            val imagesDir =
+                Environment.getExternalStoragePublicDirectory(Environment.DIRECTORY_PICTURES)
+            val image = File(imagesDir, fileName)
+            try {
+                fos = FileOutputStream(image)
+            } catch (e: java.lang.Exception) {
+                Snackbar.make(
+                    binding.root,
+                    "${R.string.snackbar_text_error_saving_file} ${e.message}.",
+                    Snackbar.LENGTH_LONG
+                ).show()
             }
-            val file = File(storageDir, fileName)
-            val outputStream = FileOutputStream(file)
-            IOUtils.copy(inputStream, outputStream)
-
-            MediaScannerConnection.scanFile(
-                this@PreviewActivity, arrayOf(storageDir.absolutePath),
-                arrayOf(mimeType)
-            ) { _, _ ->
-                Snackbar.make(binding.root, R.string.snackbar_text_file_saved, Snackbar.LENGTH_LONG).show()
+        }
+        if (fos != null) {
+            try {
+                IOUtils.copy(source, fos)
+                Snackbar.make(binding.root, R.string.snackbar_text_file_saved, Snackbar.LENGTH_LONG)
+                    .show()
+            } catch (e: java.lang.Exception) {
+                Snackbar.make(
+                    binding.root,
+                    "${R.string.snackbar_text_error_saving_file} ${e.message}.",
+                    Snackbar.LENGTH_LONG
+                ).show()
+            } finally {
+                try {
+                    fos.close()
+                } catch (e: java.lang.Exception) {
+                    Snackbar.make(
+                        binding.root,
+                        "${R.string.snackbar_text_error_saving_file} ${e.message}.",
+                        Snackbar.LENGTH_LONG
+                    ).show()
+                }
             }
-        } catch (e: IOException) {
-            Snackbar.make(binding.root, "${R.string.snackbar_text_error_saving_file} ${e.message}.", Snackbar.LENGTH_LONG)
-                .show()
         }
     }
-
     override fun onOptionsItemSelected(item: MenuItem): Boolean {
         when (item.itemId) {
             R.id.shareFile -> {
@@ -222,7 +291,11 @@ class PreviewActivity : AppCompatActivity() {
                         }
                     }
                 } catch (e: Exception) {
-                    Snackbar.make(binding.root, R.string.snackbar_text_error_saving_file, Snackbar.LENGTH_LONG).show()
+                    Snackbar.make(
+                        binding.root,
+                        R.string.snackbar_text_error_saving_file,
+                        Snackbar.LENGTH_LONG
+                    ).show()
                 }
 
             }
@@ -231,11 +304,49 @@ class PreviewActivity : AppCompatActivity() {
     }
 
     companion object {
-        fun launchPreview(activity: Activity, file: String){
+        fun launchPreview(activity: Activity, file: String) {
             val intent = Intent(activity, PreviewActivity::class.java)
             intent.putExtra(EXTRA_PREVIEW_FILE_PATH, file)
             activity.startActivity(intent)
-            activity.finish()
+        }
+    }
+    private fun loadInterstitial(){
+        InterstitialAd.load(this, getString(R.string.admob_interstitial_id), AdRequest.Builder().build(),
+            object : InterstitialAdLoadCallback() {
+                override fun onAdLoaded(interstitialAd: InterstitialAd) {
+                    this@PreviewActivity.interstitialAd = interstitialAd
+                    interstitialAd.fullScreenContentCallback = object : FullScreenContentCallback(){
+                        override fun onAdDismissedFullScreenContent() {
+                            super.onAdDismissedFullScreenContent()
+                            if(forFinish){
+                                forFinish = false
+                                finish()
+                            }
+                            this@PreviewActivity.interstitialAd = null
+                        }
+                    }
+                }
+
+                override fun onAdFailedToLoad(loadAdError: LoadAdError) {
+                    this@PreviewActivity.interstitialAd = null
+                }
+            })
+    }
+    private fun loadAds() {
+        MobileAds.initialize(this) {
+            binding.bannerAd.loadAd(AdRequest.Builder().build())
+            binding.bannerAd.adListener = object : AdListener() {
+                override fun onAdLoaded() {
+                    super.onAdLoaded()
+                    binding.bannerAd.visibility = View.VISIBLE
+                }
+
+                override fun onAdFailedToLoad(error: LoadAdError) {
+                    super.onAdFailedToLoad(error)
+                    binding.bannerAd.visibility = View.GONE
+                }
+            }
+            loadInterstitial()
         }
     }
 }

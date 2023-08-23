@@ -1,4 +1,4 @@
-package com.sanatanidevs.whatsappstatussaver.utils
+package com.wastatussaver.app.utils
 
 import android.content.Context
 import android.content.pm.PackageManager

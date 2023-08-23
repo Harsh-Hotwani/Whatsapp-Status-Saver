@@ -1,4 +1,4 @@
-package com.sanatanidevs.whatsappstatussaver.fragment
+package com.wastatussaver.app.fragment
 
 import android.app.AlertDialog
 import android.content.ClipData
@@ -17,13 +17,13 @@ import androidx.fragment.app.Fragment
 import androidx.recyclerview.widget.DividerItemDecoration
 import androidx.recyclerview.widget.LinearLayoutManager
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
-import com.sanatanidevs.whatsappstatussaver.R
-import com.sanatanidevs.whatsappstatussaver.StylishFont
-import com.sanatanidevs.whatsappstatussaver.adapters.recyclerview.TextArtAdapter
-import com.sanatanidevs.whatsappstatussaver.databinding.DialogEmojiTextBinding
-import com.sanatanidevs.whatsappstatussaver.databinding.FragmentTextArtBinding
-import com.sanatanidevs.whatsappstatussaver.utils.MIME_TYPE_TEXT
-import com.sanatanidevs.whatsappstatussaver.utils.PreferencesManager
+import com.wastatussaver.app.R
+import com.wastatussaver.app.StylishFont
+import com.wastatussaver.app.adapters.recyclerview.TextArtAdapter
+import com.wastatussaver.app.databinding.DialogEmojiTextBinding
+import com.wastatussaver.app.databinding.FragmentTextArtBinding
+import com.wastatussaver.app.utils.MIME_TYPE_TEXT
+import com.wastatussaver.app.utils.PreferencesManager
 
 
 class TextArtFragment : Fragment() {

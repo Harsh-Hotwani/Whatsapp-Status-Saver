@@ -4,11 +4,11 @@ plugins {
 }
 
 android {
-    namespace = "com.sanatanidevs.whatsappstatussaver"
+    namespace = "com.wastatussaver.app"
     compileSdk = 34
 
     defaultConfig {
-        applicationId = "com.sanatanidevs.whatsappstatussaver"
+        applicationId = "com.wastatussaver.app"
         minSdk = 23
         targetSdk = 34
         versionCode = 1

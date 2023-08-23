@@ -1,4 +1,4 @@
-package com.sanatanidevs.whatsappstatussaver.fragment
+package com.wastatussaver.app.fragment
 
 import android.net.Uri
 import android.os.Build
@@ -13,40 +13,39 @@ import androidx.documentfile.provider.DocumentFile
 import androidx.fragment.app.Fragment
 import androidx.recyclerview.widget.GridLayoutManager
 import com.anggrayudi.storage.file.DocumentFileCompat
-import com.sanatanidevs.whatsappstatussaver.activities.PreviewActivity
-import com.sanatanidevs.whatsappstatussaver.adapters.recyclerview.VideosAdapter
-import com.sanatanidevs.whatsappstatussaver.databinding.FragmentVideosBinding
-import com.sanatanidevs.whatsappstatussaver.listeners.FileClickListener
-import com.sanatanidevs.whatsappstatussaver.utils.AppType
-import com.sanatanidevs.whatsappstatussaver.utils.FILE_EXTENSION_VIDEO
-import com.sanatanidevs.whatsappstatussaver.utils.GRID_LAYOUT_ITEM_COUNT
-import com.sanatanidevs.whatsappstatussaver.utils.IGNORED_WHATSAPP_FILE
-import com.sanatanidevs.whatsappstatussaver.utils.PATH_WHATSAPP_BUSINESS_OLD
-import com.sanatanidevs.whatsappstatussaver.utils.PATH_WHATSAPP_OLD
-import com.sanatanidevs.whatsappstatussaver.utils.PreferencesManager
+import com.wastatussaver.app.activities.PreviewActivity
+import com.wastatussaver.app.adapters.recyclerview.PhotosAdapter
+import com.wastatussaver.app.databinding.FragmentPhotosBinding
+import com.wastatussaver.app.listeners.FileClickListener
+import com.wastatussaver.app.utils.AppType
+import com.wastatussaver.app.utils.FILE_EXTENSION_VIDEO
+import com.wastatussaver.app.utils.GRID_LAYOUT_ITEM_COUNT
+import com.wastatussaver.app.utils.IGNORED_WHATSAPP_FILE
+import com.wastatussaver.app.utils.PATH_WHATSAPP_BUSINESS_OLD
+import com.wastatussaver.app.utils.PATH_WHATSAPP_OLD
+import com.wastatussaver.app.utils.PreferencesManager
 import java.io.File
 
 
-class VideoFragment : Fragment() {
-    private lateinit var binding: FragmentVideosBinding
+class PhotosFragment : Fragment() {
+    private lateinit var binding: FragmentPhotosBinding
     private lateinit var preferencesManager: PreferencesManager
     private var fileClickListener: FileClickListener = object : FileClickListener {
         override fun fileClicked(file: String) {
             PreviewActivity.launchPreview(requireActivity(), file)
         }
-
     }
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        binding = FragmentVideosBinding.inflate(layoutInflater)
+        binding = FragmentPhotosBinding.inflate(layoutInflater)
         preferencesManager = PreferencesManager(requireContext())
         setup()
     }
 
     private fun setup() {
         binding.refreshLayout.isEnabled = false
-        binding.videosRecyclerView.layoutManager =
+        binding.photosRecyclerView.layoutManager =
             GridLayoutManager(requireContext(), GRID_LAYOUT_ITEM_COUNT)
         if (Build.VERSION.SDK_INT >= 29) {
             val uri =
@@ -73,25 +72,25 @@ class VideoFragment : Fragment() {
                         files = files.plus(folder2.listFiles())
                     }
                 }
-                if(files.isNotEmpty()) {
+                if (files.isNotEmpty()) {
                     binding.emptyStatusTitle.visibility = View.GONE
                     binding.emptyStatusSubtitle.visibility = View.GONE
-                    val videos = filterWhatsappVideosApi29AndAbove(files)
-                    if(videos.isNotEmpty()) {
-                        binding.videosRecyclerView.adapter = VideosAdapter(
+                    val photos = filterWhatsappImagesApi29AndAbove(files)
+                    if(photos.isNotEmpty()) {
+                        binding.photosRecyclerView.adapter = PhotosAdapter(
                             requireContext(),
-                            filterWhatsappVideosApi29AndAbove(files),
+                            filterWhatsappImagesApi29AndAbove(files),
                             fileClickListener
                         )
                     }else{
                         binding.emptyStatusTitle.visibility = View.VISIBLE
                         binding.emptyStatusSubtitle.visibility = View.VISIBLE
-                        binding.videosRecyclerView.adapter = null
+                        binding.photosRecyclerView.adapter = null
                     }
-                }else{
+                } else {
                     binding.emptyStatusTitle.visibility = View.VISIBLE
                     binding.emptyStatusSubtitle.visibility = View.VISIBLE
-                    binding.videosRecyclerView.adapter = null
+                    binding.photosRecyclerView.adapter = null
                 }
             }
         } else {
@@ -110,22 +109,21 @@ class VideoFragment : Fragment() {
                 }
                 binding.emptyStatusTitle.visibility = View.GONE
                 binding.emptyStatusSubtitle.visibility = View.GONE
-                val videos = filterWhatsappVideosApi29Below(files)
-                if(videos.isNotEmpty()) {
-                    binding.videosRecyclerView.adapter = VideosAdapter(
+                val photos = filterWhatsappImagesApi29Below(files)
+                if(photos.isNotEmpty()) {
+                    binding.photosRecyclerView.adapter = PhotosAdapter(
                         requireContext(),
-                        filterWhatsappVideosApi29Below(files),
-                        fileClickListener
+                        filterWhatsappImagesApi29Below(files), fileClickListener
                     )
                 }else{
                     binding.emptyStatusTitle.visibility = View.VISIBLE
                     binding.emptyStatusSubtitle.visibility = View.VISIBLE
-                    binding.videosRecyclerView.adapter = null
+                    binding.photosRecyclerView.adapter = null
                 }
             } else {
                 binding.emptyStatusTitle.visibility = View.VISIBLE
                 binding.emptyStatusSubtitle.visibility = View.VISIBLE
-                binding.videosRecyclerView.adapter = null
+                binding.photosRecyclerView.adapter = null
             }
         }
         binding.floatingActionButton.setOnClickListener {
@@ -140,21 +138,26 @@ class VideoFragment : Fragment() {
         return binding.root
     }
 
-    private fun filterWhatsappVideosApi29AndAbove(document: Array<DocumentFile>): ArrayList<String> {
+    private fun filterWhatsappImagesApi29AndAbove(document: Array<DocumentFile>): ArrayList<String> {
         val temp = ArrayList<String>()
         for (documentFile in document) {
             if (documentFile.name?.contains(IGNORED_WHATSAPP_FILE) == false && documentFile.name?.endsWith(
-                    FILE_EXTENSION_VIDEO) == true) {
+                    FILE_EXTENSION_VIDEO
+                ) == false
+            ) {
                 temp.add(documentFile.uri.toString())
             }
         }
         return temp
     }
 
-    private fun filterWhatsappVideosApi29Below(files: Array<File>): ArrayList<String> {
+    private fun filterWhatsappImagesApi29Below(files: Array<File>): ArrayList<String> {
         val temp = ArrayList<String>()
         for (file in files) {
-            if (!file.name.contains(IGNORED_WHATSAPP_FILE) && file.name.endsWith(FILE_EXTENSION_VIDEO)) {
+            if (!file.name.contains(IGNORED_WHATSAPP_FILE) && !file.name.endsWith(
+                    FILE_EXTENSION_VIDEO
+                )
+            ) {
                 temp.add(file.absolutePath)
             }
         }
@@ -162,7 +165,7 @@ class VideoFragment : Fragment() {
     }
 
     private fun refresh() {
-        binding.videosRecyclerView.adapter = null
+        binding.photosRecyclerView.adapter = null
         binding.root.isRefreshing = true
         binding.floatingActionButton.visibility = View.GONE
         Handler(Looper.getMainLooper())

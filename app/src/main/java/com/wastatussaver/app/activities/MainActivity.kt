@@ -1,6 +1,7 @@
-package com.sanatanidevs.whatsappstatussaver.activities
+package com.wastatussaver.app.activities
 
 import android.Manifest
+import android.app.UiModeManager
 import android.content.Intent
 import android.content.pm.PackageManager
 import android.net.Uri
@@ -22,45 +23,55 @@ import androidx.appcompat.app.AppCompatActivity
 import androidx.appcompat.app.AppCompatDelegate
 import androidx.core.app.ActivityCompat
 import androidx.core.content.res.ResourcesCompat
-import androidx.core.splashscreen.SplashScreen
 import androidx.core.splashscreen.SplashScreen.Companion.installSplashScreen
+import androidx.fragment.app.Fragment
 import androidx.viewpager2.widget.ViewPager2
 import com.google.android.gms.ads.AdListener
 import com.google.android.gms.ads.AdRequest
 import com.google.android.gms.ads.LoadAdError
 import com.google.android.gms.ads.MobileAds
+import com.google.android.gms.ads.appopen.AppOpenAd
+import com.google.android.gms.ads.appopen.AppOpenAd.AppOpenAdLoadCallback
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
+import com.google.android.material.progressindicator.LinearProgressIndicator
 import com.google.android.material.tabs.TabLayoutMediator
-import com.sanatanidevs.whatsappstatussaver.R
-import com.sanatanidevs.whatsappstatussaver.adapters.viewpager.StatusAdapter
-import com.sanatanidevs.whatsappstatussaver.databinding.ActivityHomeBinding
-import com.sanatanidevs.whatsappstatussaver.databinding.DialogAppsBinding
-import com.sanatanidevs.whatsappstatussaver.databinding.DialogSelectBinding
-import com.sanatanidevs.whatsappstatussaver.utils.AppType
-import com.sanatanidevs.whatsappstatussaver.utils.DEFAULT_VALUE_EMPTY_URI
-import com.sanatanidevs.whatsappstatussaver.utils.DOCUMENT_AUTHORITY
-import com.sanatanidevs.whatsappstatussaver.utils.PACKAGE_URI_SCHEME
-import com.sanatanidevs.whatsappstatussaver.utils.PATH_WHATSAPP
-import com.sanatanidevs.whatsappstatussaver.utils.PATH_WHATSAPP_BUSINESS
-import com.sanatanidevs.whatsappstatussaver.utils.PATH_WHATSAPP_BUSINESS_OLD
-import com.sanatanidevs.whatsappstatussaver.utils.PATH_WHATSAPP_OLD
-import com.sanatanidevs.whatsappstatussaver.utils.PERMISSION_REQUEST_CODE
-import com.sanatanidevs.whatsappstatussaver.utils.PreferencesManager
-import com.sanatanidevs.whatsappstatussaver.utils.SUFFIX_WHATSAPP_URI
-import com.sanatanidevs.whatsappstatussaver.utils.isWhatsappBusinessInstalled
-import com.sanatanidevs.whatsappstatussaver.utils.isWhatsappInstalled
+import com.wastatussaver.app.R
+import com.wastatussaver.app.adapters.viewpager.StatusAdapter
+import com.wastatussaver.app.databinding.ActivityHomeBinding
+import com.wastatussaver.app.databinding.DialogAppsBinding
+import com.wastatussaver.app.databinding.DialogSelectBinding
+import com.wastatussaver.app.fragment.PhotosFragment
+import com.wastatussaver.app.fragment.TextArtFragment
+import com.wastatussaver.app.fragment.VideoFragment
+import com.wastatussaver.app.utils.AppType
+import com.wastatussaver.app.utils.DEFAULT_VALUE_EMPTY_URI
+import com.wastatussaver.app.utils.DOCUMENT_AUTHORITY
+import com.wastatussaver.app.utils.PACKAGE_URI_SCHEME
+import com.wastatussaver.app.utils.PATH_WHATSAPP
+import com.wastatussaver.app.utils.PATH_WHATSAPP_BUSINESS
+import com.wastatussaver.app.utils.PATH_WHATSAPP_BUSINESS_OLD
+import com.wastatussaver.app.utils.PATH_WHATSAPP_OLD
+import com.wastatussaver.app.utils.PERMISSION_REQUEST_CODE
+import com.wastatussaver.app.utils.PreferencesManager
+import com.wastatussaver.app.utils.SUFFIX_WHATSAPP_URI
+import com.wastatussaver.app.utils.isWhatsappBusinessInstalled
+import com.wastatussaver.app.utils.isWhatsappInstalled
+
 
 @Suppress("UNUSED_EXPRESSION")
 class MainActivity : AppCompatActivity() {
     private lateinit var preferencesManager: PreferencesManager
     private lateinit var binding: ActivityHomeBinding
+    private lateinit var uiModeManager: UiModeManager
+    private var appOpenAd: AppOpenAd? = null
+
     private var safResultLauncher = registerForActivityResult(
         ActivityResultContracts.StartActivityForResult()
     ) { result: ActivityResult ->
         if (result.resultCode == RESULT_OK) {
             val treeUri = result.data?.data
             val decodedUri = Uri.decode(treeUri.toString())
-            if(decodedUri.endsWith(SUFFIX_WHATSAPP_URI)) {
+            if (decodedUri.endsWith(SUFFIX_WHATSAPP_URI)) {
                 contentResolver.takePersistableUriPermission(
                     treeUri!!,
                     Intent.FLAG_GRANT_READ_URI_PERMISSION or Intent.FLAG_GRANT_WRITE_URI_PERMISSION
@@ -78,7 +89,7 @@ class MainActivity : AppCompatActivity() {
                             } else {
                                 addContent()
                             }
-                        }else{
+                        } else {
                             addContent()
                         }
                     }
@@ -89,8 +100,12 @@ class MainActivity : AppCompatActivity() {
                         requestStorageAccess()
                     }
                 }
-            }else{
-                Toast.makeText(this@MainActivity, R.string.toast_text_invalid_saf_folder_selected, Toast.LENGTH_LONG).show()
+            } else {
+                Toast.makeText(
+                    this@MainActivity,
+                    R.string.toast_text_invalid_saf_folder_selected,
+                    Toast.LENGTH_LONG
+                ).show()
                 requestStorageAccess()
             }
         } else {
@@ -113,13 +128,11 @@ class MainActivity : AppCompatActivity() {
     }
 
     override fun onCreate(savedInstanceState: Bundle?) {
-        var keepSplashScreen = true
-        installSplashScreen().apply {
-            setKeepOnScreenCondition { keepSplashScreen }
-        }
+        installSplashScreen()
         super.onCreate(savedInstanceState)
         preferencesManager = PreferencesManager(this)
         binding = ActivityHomeBinding.inflate(layoutInflater)
+        uiModeManager = getSystemService(UI_MODE_SERVICE) as UiModeManager
         setContentView(binding.root)
         setSupportActionBar(binding.appToolbar)
         setup()
@@ -131,16 +144,30 @@ class MainActivity : AppCompatActivity() {
     }
 
     private fun setup() {
-        if (preferencesManager.darkModeEnabled) {
-            AppCompatDelegate.setDefaultNightMode(AppCompatDelegate.MODE_NIGHT_YES)
-        } else {
-            AppCompatDelegate.setDefaultNightMode(AppCompatDelegate.MODE_NIGHT_NO)
-        }
+        setDarkMode(preferencesManager.darkModeEnabled)
         loadAds()
     }
 
     private fun addContent() {
-        val adapter = StatusAdapter(supportFragmentManager, lifecycle)
+        val loader = LinearProgressIndicator(this)
+        val paddingVertical = resources.getDimension(R.dimen.dialog_padding_vertical)
+        val paddingHorizontal = resources.getDimension(R.dimen.dialog_padding_horizontal)
+        loader.setPadding(
+            paddingHorizontal.toInt(),
+            paddingVertical.toInt(),
+            paddingHorizontal.toInt(),
+            paddingVertical.toInt()
+        )
+        loader.isIndeterminate = true
+        val dialog = MaterialAlertDialogBuilder(this)
+            .setView(loader)
+            .setCancelable(false)
+            .show()
+        val fragments = ArrayList<Fragment>()
+        fragments.add(PhotosFragment())
+        fragments.add(VideoFragment())
+        fragments.add(TextArtFragment())
+        val adapter = StatusAdapter(supportFragmentManager, lifecycle, fragments)
         binding.statusViewPager.adapter = adapter
         val names = resources.getStringArray(R.array.tab_items_title)
         binding.statusViewPager.registerOnPageChangeCallback(object :
@@ -154,6 +181,7 @@ class MainActivity : AppCompatActivity() {
             tab.text = names[position]
         }.attach()
         binding.statusViewPager.currentItem = preferencesManager.lastActiveTab
+        dialog.dismiss()
     }
 
     override fun onCreateOptionsMenu(menu: Menu?): Boolean {
@@ -176,10 +204,10 @@ class MainActivity : AppCompatActivity() {
         when (item.itemId) {
             R.id.uiMode -> {
                 if (preferencesManager.darkModeEnabled) {
-                    AppCompatDelegate.setDefaultNightMode(AppCompatDelegate.MODE_NIGHT_NO)
+                    setDarkMode(false)
                     preferencesManager.darkModeEnabled = false
                 } else {
-                    AppCompatDelegate.setDefaultNightMode(AppCompatDelegate.MODE_NIGHT_YES)
+                    setDarkMode(true)
                     preferencesManager.darkModeEnabled = true
                 }
                 invalidateOptionsMenu()
@@ -275,9 +303,28 @@ class MainActivity : AppCompatActivity() {
             true
         }
     }
-
+    private fun setDarkMode(isDark:Boolean){
+        if(isDark){
+        if(Build.VERSION.SDK_INT >= Build.VERSION_CODES.S){
+            uiModeManager.setApplicationNightMode(UiModeManager.MODE_NIGHT_YES)
+        }else{
+            AppCompatDelegate.setDefaultNightMode(AppCompatDelegate.MODE_NIGHT_YES)
+        }
+        }else{
+            if(Build.VERSION.SDK_INT >= Build.VERSION_CODES.S){
+                uiModeManager.setApplicationNightMode(UiModeManager.MODE_NIGHT_NO)
+            }else{
+                AppCompatDelegate.setDefaultNightMode(AppCompatDelegate.MODE_NIGHT_NO)
+            }
+        }
+    }
     private fun requestStorageAccess(): Boolean {
-        if((isWhatsappInstalled(this) && isWhatsappReadGranted() && !isWhatsappBusinessInstalled(this)) || isWhatsappBusinessInstalled(this) && isWhatsappBusinessReadGranted() && !isWhatsappInstalled(this)){
+        if ((isWhatsappInstalled(this) && isWhatsappReadGranted() && !isWhatsappBusinessInstalled(
+                this
+            )) || isWhatsappBusinessInstalled(this) && isWhatsappBusinessReadGranted() && !isWhatsappInstalled(
+                this
+            )
+        ) {
             return false
         }
         if (!isWhatsappReadGranted() || !isWhatsappBusinessReadGranted()) {
@@ -293,7 +340,10 @@ class MainActivity : AppCompatActivity() {
                         val intent = Intent(Intent.ACTION_OPEN_DOCUMENT_TREE)
                         intent.flags = Intent.FLAG_GRANT_PERSISTABLE_URI_PERMISSION
                         val path: String
-                        if (isWhatsappInstalled(this@MainActivity) && isWhatsappBusinessInstalled(this@MainActivity)) {
+                        if (isWhatsappInstalled(this@MainActivity) && isWhatsappBusinessInstalled(
+                                this@MainActivity
+                            )
+                        ) {
                             preferencesManager.whatsappType = AppType.BOTH.toString()
                             path = if (Build.VERSION.SDK_INT > Build.VERSION_CODES.Q) {
                                 if (!isWhatsappReadGranted()) {
@@ -331,7 +381,11 @@ class MainActivity : AppCompatActivity() {
                             )
                         )
                         safResultLauncher.launch(intent)
-                        Toast.makeText(this@MainActivity, R.string.toast_text_saf_selection, Toast.LENGTH_LONG).show()
+                        Toast.makeText(
+                            this@MainActivity,
+                            R.string.toast_text_saf_selection,
+                            Toast.LENGTH_LONG
+                        ).show()
                     } else {
                         if (!ActivityCompat.shouldShowRequestPermissionRationale(
                                 this@MainActivity,
@@ -355,13 +409,20 @@ class MainActivity : AppCompatActivity() {
                                     intent.data =
                                         Uri.fromParts(PACKAGE_URI_SCHEME, packageName, null)
                                     resultLauncher.launch(intent)
-                                    Toast.makeText(this@MainActivity, R.string.toast_text_allow_storage_permission, Toast.LENGTH_LONG).show()
+                                    Toast.makeText(
+                                        this@MainActivity,
+                                        R.string.toast_text_allow_storage_permission,
+                                        Toast.LENGTH_LONG
+                                    ).show()
                                 }.show()
                         }
 
                     }
                 }
-            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q && isWhatsappInstalled(this) && isWhatsappBusinessInstalled(this@MainActivity)) {
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q && isWhatsappInstalled(this) && isWhatsappBusinessInstalled(
+                    this@MainActivity
+                )
+            ) {
                 alertDialogBuilder.setView(dialogAppsBinding.root)
                 dialogAppsBinding.whatsappUser.isChecked = isWhatsappReadGranted()
                 dialogAppsBinding.whatsappBusiness.isChecked = isWhatsappBusinessReadGranted()
@@ -431,7 +492,30 @@ class MainActivity : AppCompatActivity() {
             addContent()
         }
     }
-    private fun loadAds(){
+
+    override fun onPause() {
+        super.onPause()
+        if(appOpenAd == null){
+            AppOpenAd.load(
+                this@MainActivity, getString(R.string.admob_appopen_id), AdRequest.Builder().build(),
+                AppOpenAd.APP_OPEN_AD_ORIENTATION_PORTRAIT,
+                object : AppOpenAdLoadCallback() {
+                    override fun onAdLoaded(ad: AppOpenAd) {
+                        appOpenAd = ad
+                    }
+
+                    override fun onAdFailedToLoad(loadAdError: LoadAdError) {
+                        appOpenAd = null
+                    }
+                })
+        }
+    }
+
+    override fun onResume() {
+        super.onResume()
+        appOpenAd?.show(this)
+    }
+    private fun loadAds() {
         MobileAds.initialize(this) {
             binding.bannerAd.loadAd(AdRequest.Builder().build())
             binding.bannerAd.adListener = object : AdListener() {
@@ -445,6 +529,18 @@ class MainActivity : AppCompatActivity() {
                     binding.bannerAd.visibility = View.GONE
                 }
             }
+            AppOpenAd.load(
+                this@MainActivity, getString(R.string.admob_appopen_id), AdRequest.Builder().build(),
+                AppOpenAd.APP_OPEN_AD_ORIENTATION_PORTRAIT,
+                object : AppOpenAdLoadCallback() {
+                    override fun onAdLoaded(ad: AppOpenAd) {
+                        appOpenAd = ad
+                    }
+
+                    override fun onAdFailedToLoad(loadAdError: LoadAdError) {
+                        appOpenAd = null
+                    }
+                })
         }
     }
 }
