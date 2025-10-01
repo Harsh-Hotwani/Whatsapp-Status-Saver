@@ -46,3 +46,6 @@ const val FILE_PROVIDER_AUTHORITY = "com.wastatussaver.app.provider"
 const val PERMISSION_REQUEST_CODE = 1010
 
 const val SUFFIX_WHATSAPP_URI = "/Media/.Statuses"
+
+// Privacy Policy URL
+const val PRIVACY_POLICY_URL = "https://dailypharmajobs.com/app-privacy-policy/"

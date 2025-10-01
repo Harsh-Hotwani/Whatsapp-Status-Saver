@@ -12,7 +12,6 @@ import androidx.recyclerview.widget.RecyclerView
 import com.wastatussaver.app.R
 import com.wastatussaver.app.databinding.AdapterTextArtBinding
 
-
 class TextArtAdapter(
     private val context: Context,
     private val styledText: ArrayList<String>) :

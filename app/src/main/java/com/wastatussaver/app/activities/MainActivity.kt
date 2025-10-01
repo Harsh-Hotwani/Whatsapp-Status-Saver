@@ -261,6 +261,18 @@ class MainActivity : AppCompatActivity() {
 
             }
 
+            R.id.shareApp -> {
+                val i = Intent(Intent.ACTION_SEND)
+                i.type = "text/plain"
+                i.putExtra(Intent.EXTRA_TEXT, "Hello!, Want to save statuses of your Contacts?\n\nTry the Status Saver app : https://play.google.com/store/apps/details?id=$packageName")
+                startActivity(i)
+            }
+
+            R.id.Privacy -> {
+                val intent = Intent(Intent.ACTION_VIEW, Uri.parse(com.wastatussaver.app.utils.PRIVACY_POLICY_URL))
+                startActivity(intent)
+            }
+
             else -> {
                 MaterialAlertDialogBuilder(this@MainActivity)
                     .setTitle(R.string.dialog_title_about_app)
@@ -303,21 +315,23 @@ class MainActivity : AppCompatActivity() {
             true
         }
     }
-    private fun setDarkMode(isDark:Boolean){
-        if(isDark){
-        if(Build.VERSION.SDK_INT >= Build.VERSION_CODES.S){
-            uiModeManager.setApplicationNightMode(UiModeManager.MODE_NIGHT_YES)
-        }else{
-            AppCompatDelegate.setDefaultNightMode(AppCompatDelegate.MODE_NIGHT_YES)
-        }
-        }else{
-            if(Build.VERSION.SDK_INT >= Build.VERSION_CODES.S){
+
+    private fun setDarkMode(isDark: Boolean) {
+        if (isDark) {
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
+                uiModeManager.setApplicationNightMode(UiModeManager.MODE_NIGHT_YES)
+            } else {
+                AppCompatDelegate.setDefaultNightMode(AppCompatDelegate.MODE_NIGHT_YES)
+            }
+        } else {
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
                 uiModeManager.setApplicationNightMode(UiModeManager.MODE_NIGHT_NO)
-            }else{
+            } else {
                 AppCompatDelegate.setDefaultNightMode(AppCompatDelegate.MODE_NIGHT_NO)
             }
         }
     }
+
     private fun requestStorageAccess(): Boolean {
         if ((isWhatsappInstalled(this) && isWhatsappReadGranted() && !isWhatsappBusinessInstalled(
                 this
@@ -495,10 +509,11 @@ class MainActivity : AppCompatActivity() {
 
     override fun onPause() {
         super.onPause()
-        if(appOpenAd == null){
+        if (appOpenAd == null) {
             AppOpenAd.load(
-                this@MainActivity, getString(R.string.admob_appopen_id), AdRequest.Builder().build(),
-                AppOpenAd.APP_OPEN_AD_ORIENTATION_PORTRAIT,
+                this@MainActivity,
+                getString(R.string.admob_appopen_id),
+                AdRequest.Builder().build(),
                 object : AppOpenAdLoadCallback() {
                     override fun onAdLoaded(ad: AppOpenAd) {
                         appOpenAd = ad
@@ -515,6 +530,7 @@ class MainActivity : AppCompatActivity() {
         super.onResume()
         appOpenAd?.show(this)
     }
+
     private fun loadAds() {
         MobileAds.initialize(this) {
             binding.bannerAd.loadAd(AdRequest.Builder().build())
@@ -530,8 +546,9 @@ class MainActivity : AppCompatActivity() {
                 }
             }
             AppOpenAd.load(
-                this@MainActivity, getString(R.string.admob_appopen_id), AdRequest.Builder().build(),
-                AppOpenAd.APP_OPEN_AD_ORIENTATION_PORTRAIT,
+                this@MainActivity,
+                getString(R.string.admob_appopen_id),
+                AdRequest.Builder().build(),
                 object : AppOpenAdLoadCallback() {
                     override fun onAdLoaded(ad: AppOpenAd) {
                         appOpenAd = ad

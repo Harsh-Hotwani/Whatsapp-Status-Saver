@@ -13,5 +13,12 @@
         android:title="@string/menu_item_ui_mode"
         app:showAsAction="ifRoom" />
 
-    <item android:title="@string/menu_item_about" />
+    <item android:id="@+id/shareApp"
+        android:title="@string/menu_item_share_app" />
+
+    <item android:id="@+id/aboutApp"
+        android:title="@string/menu_item_about" />
+
+    <item android:id="@+id/Privacy"
+        android:title="@string/menu_item_privacy_policy" />
 </menu>

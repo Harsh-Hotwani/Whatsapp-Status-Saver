@@ -15,13 +15,15 @@
     <string name="dialog_title_app_not_installed">Not Installed</string>
     <string name="dialog_title_select_app">Show From</string>
     <string name="dialog_title_about_app">About</string>
-    <string name="dialog_emoji_text_generator">Emoji Text Generator"</string>
+    <string name="dialog_emoji_text_generator">Emoji Text Generator</string>
+    <string name="dialog_title_share_app">Share App</string>
 
     <!-- Message for Alert Dialogs -->
     <string name="dialog_message_permission">We require permission to access statuses on this device.</string>
     <string name="dialog_message_permission_rationale">Kindly allow the storage permission to the app for proper functionality.</string>
     <string name="dialog_message_app_not_installed">No Whatsapp Apps are installed. You can Install apps from :\n\nWhatsapp (User) : https://bit.ly/3QM1f79\nWhatsapp (Business) : https://bit.ly/3KORzET</string>
     <string name="dialog_message_about_app">An Android app to save Whatsapp Statuses (Photos and Videos) to gallery. Also, this app features a stylish font generator to generate stylish text for Whatsapp, Instagram and Other Social Apps.\n\nMade with ❤️ in India</string>
+
     <!-- Text for Alert Dialog Buttons -->
     <string name="dialog_button_allow">Allow</string>
     <string name="dialog_button_dismiss">Dismiss</string>
@@ -55,7 +57,9 @@
     <string name="menu_item_ui_mode">Switch Mode</string>
     <string name="menu_item_select">Select</string>
     <string name="menu_item_about">About</string>
+    <string name="menu_item_privacy_policy">Privacy Policy</string>
     <string name="menu_item_share">Share</string>
+    <string name="menu_item_share_app">Share App</string>
 
     <!-- Text for Radio Buttons -->
     <string name="radio_button_whatsapp_user">Whatsapp (User)</string>
@@ -63,10 +67,10 @@
     <string name="radio_button_whatsapp_both">Both (User and Business)</string>
 
     <!-- Configuration for Admob -->
-    <string name="admob_app_id">ca-app-pub-6131136141189695~5046855344</string>
-    <string name="admob_banner_id">ca-app-pub-6131136141189695/3130891023</string>
-    <string name="admob_interstitial_id">ca-app-pub-6131136141189695/7158013369</string>
-    <string name="admob_appopen_id">ca-app-pub-6131136141189695/5370041556</string>
+    <string name="admob_app_id">ca-app-pub-6131136141189695~2715544972</string>
+    <string name="admob_banner_id">ca-app-pub-6131136141189695/8802441176</string>
+    <string name="admob_interstitial_id">ca-app-pub-6131136141189695/5153457315</string>
+    <string name="admob_appopen_id">ca-app-pub-6131136141189695/5437857339</string>
 
     <!-- Hint for EditTexts -->
     <string name="hint_enter_text">Enter your text</string>

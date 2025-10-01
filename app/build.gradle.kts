@@ -5,14 +5,14 @@ plugins {
 
 android {
     namespace = "com.wastatussaver.app"
-    compileSdk = 34
+    compileSdk = 35
 
     defaultConfig {
         applicationId = "com.wastatussaver.app"
         minSdk = 23
-        targetSdk = 34
-        versionCode = 1
-        versionName = "1.0"
+        targetSdk = 35
+        versionCode = 5
+        versionName = "1.5"
     }
 
     buildTypes {
@@ -48,7 +48,7 @@ dependencies {
     implementation("com.github.bumptech.glide:glide:4.12.0")
     annotationProcessor("com.github.bumptech.glide:compiler:4.12.0")
     implementation("androidx.swiperefreshlayout:swiperefreshlayout:1.1.0")
-    implementation("com.google.android.gms:play-services-ads:22.2.0")
+    implementation("com.google.android.gms:play-services-ads:23.5.0")
     implementation("com.jsibbold:zoomage:1.3.1")
     implementation("androidx.core:core-splashscreen:1.0.1")
 }
