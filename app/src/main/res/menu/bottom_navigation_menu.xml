@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android">
+    <item
+        android:id="@+id/status"
+        android:enabled="true"
+        android:icon="@drawable/download"
+        android:title="Status"/>
+    <item
+        android:id="@+id/more"
+        android:enabled="true"
+        android:icon="@drawable/play_button"
+        android:title="More"/>
+    <item
+        android:id="@+id/download"
+        android:enabled="true"
+        android:icon="@drawable/downloading"
+        android:title="Downloads"/>
+    <item
+        android:id="@+id/setting"
+        android:enabled="true"
+        android:icon="@drawable/settings__1_"
+        android:title="Settings"/>
+</menu>

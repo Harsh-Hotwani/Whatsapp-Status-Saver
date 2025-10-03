@@ -34,6 +34,19 @@ android {
     buildFeatures {
         viewBinding = true
     }
+
+
+    // This block customizes APK name
+    applicationVariants.all {
+        outputs.all {
+            val appName = "WAStatusSaver" // your custom name
+
+            if (this is com.android.build.gradle.internal.api.ApkVariantOutputImpl) {
+                this.outputFileName = "${appName}.apk"
+            }
+        }
+    }
+
 }
 
 dependencies {
@@ -51,4 +64,6 @@ dependencies {
     implementation("com.google.android.gms:play-services-ads:23.5.0")
     implementation("com.jsibbold:zoomage:1.3.1")
     implementation("androidx.core:core-splashscreen:1.0.1")
+    implementation("com.google.android.exoplayer:exoplayer:2.19.1")
+    implementation("com.airbnb.android:lottie:6.1.0")
 }
